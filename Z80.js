@@ -43,7 +43,7 @@ function Z80(coreParameter)
                 (typeof core.io_read !== "function")  || (typeof core.io_write !== "function"))
       throw("Z80: Core object is missing required functions.");
    
-   if (this === window)
+   if (typeof window !== "undefined" && this === window)
       throw("Z80: This function is a constructor; call it using operator new.");
 
    // All right, let's initialize the registers.
@@ -1163,7 +1163,8 @@ let do_ix_add = function(operand)
    flags.H = (((ix & 0xfff) + (operand & 0xfff)) & 0x1000) ? 1 : 0;
    update_xy_flags((result & 0xff00) >>> 8);
    
-   ix = result;
+   // Index registers are 16-bit; retain carry above before truncating.
+   ix = result & 0xffff;
 };
 
 
@@ -3386,3 +3387,5 @@ let cycle_counts_dd = [
       interrupt
    };
 }
+
+if (typeof module !== 'undefined' && module.exports) module.exports = Z80;

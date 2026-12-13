@@ -59,3 +59,14 @@ Those are the only problems I'm aware of; let me know if you find any others.
 License
 =======
 This code is copyright Molly Howell and contributors and is made available under the MIT license. The text of the MIT license can be found in the LICENSE.md file in this repository.
+
+
+Maintained Fork
+===============
+This fork retains Molly Howell's original emulator and MIT license. It corrects index-register addition to wrap at 16 bits after calculating flags, for both IX and IY. The original implementation could expose a 17-bit result, observed while executing an original 1982 TERSE DO primitive. The CommonJS export is guarded so the same source remains usable as a classic browser script.
+
+Node.js: `const Z80 = require('./Z80.js');` (from CommonJS).
+
+Browser: load `Z80.js` as a classic script and use the global Z80 constructor.
+
+Run focused regression tests with `node --test test/*.test.mjs`. The original upstream Known Issues above are retained; this change does not claim to resolve them. Browser-script compatibility is tested in a JavaScript VM without CommonJS; real browser qualification remains a separate check.
